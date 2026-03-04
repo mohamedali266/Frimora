@@ -5,29 +5,30 @@
 
 /* CSS Variables */
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.15);
-    --glass-bg-hover: rgba(255, 255, 255, 0.25);
-    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-bg: rgba(45, 71, 23, 0.15);
+    --glass-bg-hover: rgba(45, 71, 23, 0.25);
+    --glass-border: rgba(45, 71, 23, 0.3);
     --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
     --glass-blur: blur(20px);
     
-    --primary: #6366f1;
-    --primary-light: #818cf8;
-    --secondary: #ec4899;
-    --accent: #14b8a6;
+    --primary: #2d4717;
+    --primary-light: #4a7a2a;
+    --primary-dark: #1a2d0e;
+    --secondary: #5c8a3a;
+    --accent: #8bc34a;
     
     --text-dark: #1f2937;
     --text-light: #f9fafb;
-    --text-muted: #6b7280;
+    --text-muted: #ececec;
     
     --success: #10b981;
     --sale: #ef4444;
-    --new: #8b5cf6;
+    --new: #2d4717;
     
-    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --gradient-1: linear-gradient(135deg, #2d4717 0%, #4a7a2a 100%);
+    --gradient-2: linear-gradient(135deg, #4a7a2a 0%, #8bc34a 100%);
+    --gradient-3: linear-gradient(135deg, #1a2d0e 0%, #2d4717 100%);
+    --gradient-4: linear-gradient(135deg, #2d4717 0%, #5c8a3a 100%);
     
     --font-arabic: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     
@@ -48,7 +49,7 @@ html {
 
 body {
     font-family: var(--font-arabic);
-    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 50%, #d4e4f7 100%);
+    background: linear-gradient(135deg, #d4e4c7 0%, #c8dcc0 50%, #b8d4b2 100%);
     min-height: 100vh;
     color: var(--text-dark);
     overflow-x: hidden;
@@ -72,9 +73,9 @@ body {
     width: 100%;
     height: 100%;
     background: 
-        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 60% 30%, rgba(20, 184, 166, 0.1) 0%, transparent 40%);
+        radial-gradient(ellipse at 20% 20%, rgba(45, 71, 23, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(74, 122, 42, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 30%, rgba(139, 195, 74, 0.15) 0%, transparent 40%);
     z-index: -2;
 }
 
@@ -183,6 +184,16 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+.logo-img {
+    display: block;
+}
+
+.logo-img img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -305,12 +316,12 @@ body {
     cursor: pointer;
     transition: var(--transition);
     font-family: var(--font-arabic);
-    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 4px 20px rgba(45, 71, 23, 0.4);
 }
 
 .cta-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+    box-shadow: 0 8px 30px rgba(45, 71, 23, 0.5);
 }
 
 .hero-visual {
@@ -321,15 +332,74 @@ body {
 
 .hero-card {
     width: 350px;
-    height: 420px;
+    height: auto;
+    min-height: 520px;
     position: relative;
     animation: cardFloat 6s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-card .product-image {
+    width: 100%;
+    height: 280px;
+    flex-shrink: 0;
 }
 
 .hero-card .product-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.hero-card-info {
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hero-card-info h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.hero-card-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.hero-card-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.hero-card-price .price-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.hero-card-price .price-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.hero-order-btn {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 0.95rem;
 }
 
 .hero-card.featured {
@@ -355,6 +425,191 @@ body {
     }
     50% {
         transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+    }
+}
+
+/* ========================================
+   Bundle Offer Section
+   ======================================== */
+
+.bundle-offer {
+    padding: 80px 0;
+}
+
+.bundle-card {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    animation: bundlePulse 3s ease-in-out infinite;
+}
+
+@keyframes bundlePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 32px rgba(45, 71, 23, 0.15);
+    }
+    50% {
+        transform: scale(1.01);
+        box-shadow: 0 12px 40px rgba(45, 71, 23, 0.25);
+    }
+}
+
+.bundle-badge {
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(135deg, #2d4717 0%, #4a7a2a 100%);
+    color: white;
+    padding: 16px 32px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(45, 71, 23, 0.4);
+    width: 100%;
+    text-align: center;
+    border-radius: 24px 24px 0 0;
+    animation: badgeShine 3s ease-in-out infinite;
+}
+
+@keyframes badgeShine {
+    0%, 100% {
+        background: linear-gradient(135deg, #2d4717 0%, #4a7a2a 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #3d5a22 0%, #5a8a3a 100%);
+    }
+}
+
+.bundle-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 65px 40px 40px;
+    align-items: center;
+}
+
+.bundle-info h3 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.bundle-info > p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.bundle-products {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.bundle-products li {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    padding-right: 24px;
+    position: relative;
+}
+
+.bundle-products li::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.bundle-price {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.bundle-price .old-price {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.bundle-price .new-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.bundle-note {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.bundle-btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+.bundle-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.bundle-images img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.bundle-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive Bundle */
+@media (max-width: 768px) {
+    .bundle-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 65px 20px 20px;
+    }
+    
+    .bundle-badge {
+        font-size: 1.1rem;
+        padding: 12px 16px;
+    }
+    
+    .bundle-images {
+        order: -1;
+    }
+    
+    .bundle-images img {
+        height: 80px;
+    }
+    
+    .bundle-info {
+        text-align: center;
+    }
+    
+    .bundle-info h3 {
+        font-size: 1.4rem;
+        margin-top: 8px;
+    }
+    
+    .bundle-price {
+        justify-content: center;
+    }
+    
+    .bundle-btn {
+        margin: 0 auto;
     }
 }
 
@@ -420,9 +675,10 @@ body {
 
 .product-image {
     width: 100%;
-    height: 220px;
+    height: 280px;
     overflow: hidden;
     position: relative;
+    border-radius: 16px 16px 0 0;
 }
 
 .product-image img {
@@ -433,7 +689,7 @@ body {
 }
 
 .product-card:hover .product-image img {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
 .product-info {
@@ -506,9 +762,9 @@ body {
 
 .add-to-cart {
     width: 100%;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    color: var(--text-dark);
+    background: var(--gradient-1);
+    border: 1px solid var(--primary);
+    color: white;
     padding: 14px 24px;
     font-size: 0.95rem;
     font-weight: 600;
@@ -519,11 +775,11 @@ body {
 }
 
 .add-to-cart:hover {
-    background: var(--gradient-1);
+    background: var(--gradient-2);
     color: white;
     border-color: transparent;
     transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 4px 20px rgba(45, 71, 23, 0.4);
 }
 
 /* ========================================
@@ -591,6 +847,19 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.footer-brand .logo-img img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
 }
 
 .footer-brand p {
@@ -843,6 +1112,154 @@ body {
 }
 
 /* ========================================
+   About / Carousel Section
+   ======================================== */
+
+.about {
+    padding: 80px 0;
+}
+
+.carousel-container {
+    position: relative;
+    padding: 20px 0;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding: 10px 20px;
+    margin: 0 -20px;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-track {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.carousel-slide {
+    flex: 0 0 calc(25% - 15px);
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    position: relative;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    pointer-events: none;
+}
+
+.carousel-slide:hover img {
+    transform: scale(1.1);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+    right: 10px;
+}
+
+.carousel-btn.next {
+    left: 10px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.carousel-dot.active {
+    background: var(--primary);
+    transform: scale(1.3);
+}
+
+/* Carousel Responsive */
+@media (max-width: 1024px) {
+    .carousel-slide {
+        flex: 0 0 calc(33.333% - 14px);
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-slide {
+        flex: 0 0 calc(50% - 10px);
+        height: 220px;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .carousel-btn.prev {
+        right: 5px;
+    }
+    
+    .carousel-btn.next {
+        left: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-slide {
+        flex: 0 0 calc(100% - 20px);
+        height: 280px;
+    }
+    
+    .carousel-track {
+        gap: 15px;
+    }
+}
+
+/* ========================================
    Animations & Effects
    ======================================== */
 
@@ -891,4 +1308,7 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
+}
+.logo {
+    width: 100px;
 }

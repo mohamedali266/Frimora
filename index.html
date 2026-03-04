@@ -19,14 +19,14 @@
     <!-- Header -->
     <header class="glass-header">
         <div class="container">
-            <div class="logo">Frimora </div>
+            <a href="#" class="logo-img"><img src="img/Logo.png" alt="Frimora Logo"></a>
             <nav class="nav-links">
                 <a href="#" class="active">الرئيسية</a>
                 <a href="#products">المنتجات</a>
                 <a href="#about">عن المتجر</a>
                 <a href="#contact">تواصل معنا</a>
             </nav>
-            <button class="cart-btn">
+            <button class="cart-btn" onclick="openCartModal()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                 <span class="cart-count">0</span>
             </button>
@@ -38,15 +38,66 @@
         <div class="container">
             <div class="hero-content">
                 <h1>عناية فائقة<br>لبشرة متألقة</h1>
-                <p>اكتشف集合 of premium skincare products designed to give you that radiant, healthy glow.科学的配方，天然成分</p>
+                <p>جمالك يبدأ بلحظة اعتناء؛ استمتعي بروتينك اليومي معنا</p>
                 <button class="cta-btn">تسوق الآن</button>
             </div>
             <div class="hero-visual">
                 <div class="hero-card glass-card featured">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&h=300&fit=crop" alt="منتج العناية">
+                        <img src="img/p4.jpeg" alt="منتج العناية">
                     </div>
                     <span class="badge">الأكثر مبيعاً</span>
+                    <div class="hero-card-info">
+                        <h3>الكريم المرطب</h3>
+                        <p>مناسب لكل أنواع البشرة، قوامه خفيف وسريع الامتصاص، بيدي ترطيب ممتاز من غير ملمس دهني.
+💧 متوفر بنسختين:
+نسخة مخصصة للبشرة الدهنية بتركيبة خفيفة وزيوت أقل علشان تتحكم في اللمعان من غير ما تسد المسام.
+نسخة مخصصة للبشرة الجافة بتركيبة أغنى علشان تدّي ترطيب عميق ونعومة تدوم طول اليوم.</p>
+                        <div class="hero-card-price">
+                            <span class="price-label">السعر:</span>
+                            <span class="price-value">110 ج</span>
+                        </div>
+                        <button class="cta-btn hero-order-btn" onclick="orderHeroProduct()">اطلب الآن</button>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Offer Section -->
+    <section class="bundle-offer" id="bundle">
+        <div class="container">
+            <div class="section-header">
+                <h2>🎁 عرض الباقة الخاصة</h2>
+                <p>احصلي على أفضل منتجاتنا بكامل العناية للبشرة بسعر خاص!</p>
+            </div>
+            
+            <div class="bundle-card glass-card">
+                <div class="bundle-badge">شحن مجاني</div>
+                <div class="bundle-content">
+                    <div class="bundle-info">
+                        <h3>باقة العناية الشاملة</h3>
+                        <p>شامل 4 منتجات مميزة للعناية بالبشرة:</p>
+                        <ul class="bundle-products">
+                            <li>✅ Frimora Serum - سيروم العناية بالبشرة</li>
+                            <li>✅ غسول - cleanser للتظيف العميق</li>
+                            <li>✅ الكريم المرطب - moisturizer</li>
+                            <li>✅ Frimora Toner - تونر</li>
+                        </ul>
+                        <div class="bundle-price">
+                            <span class="old-price">560 ج.م</span>
+                            <span class="new-price">599 ج.م</span>
+                        </div>
+                        <p class="bundle-note">📦 تشمل الشحن المجاني لجميع المناطق!</p>
+                        <button class="cta-btn bundle-btn" onclick="orderBundle()">اطلب الباقة الآن</button>
+                    </div>
+                    <div class="bundle-images">
+                        <img src="img/p1.jpeg" alt="سيروم">
+                        <img src="img/p2.jpeg" alt="غسول">
+                        <img src="img/p4.jpeg" alt="مرطب">
+                        <img src="img/p5.jpeg" alt="تونر">
+                    </div>
                 </div>
             </div>
         </div>
@@ -65,107 +116,110 @@
                 <!-- Product cards will be rendered here by JavaScript -->
                 
                 <!-- Sample Product Card 1 -->
-                <article class="product-card glass-card" data-id="1">
-                    <div class="product-badge sale">خصم 20%</div>
+                <article class="product-card glass-card backage" data-id="1">
+                    <div class="product-badge sale">أكثر مبيعاً </div>
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=300&h=300&fit=crop" alt="سيروم Vitamin C">
+                        <img src="img/p1.jpeg" alt="سيروم Vitamin C">
                     </div>
                     <div class="product-info">
                         <span class="category">سيروم</span>
-                        <h3>سيروم Vitamin C</h3>
-                        <p>تركيبة مركزة لتفتيح البشرة وإشراقها</p>
+                        <h3>Frimora Serum </h3>
+                        <p>يشد البشرة، يقلل الخطوط والتجاعيد، يحافظ على النضارة ويحمي البشرة من علامات التقدم.ويرطب ترطيب عميق</p>
                         <div class="rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="count">(125)</span>
+                            <span class="count">المكونات: كولاجين بحري + لبان الدكر + فيتامين E.</span>
                         </div>
                         <div class="price">
-                            <span class="old-price">350 ر.س</span>
-                            <span class="new-price">280 ر.س</span>
+                            
+                            <span class="new-price">170 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(1)">أضف للسلة</button>
                     </div>
                 </article>
 
                 <!-- Sample Product Card 2 -->
-                <article class="product-card glass-card" data-id="2">
+                <article class="product-card glass-card backage" data-id="2">
                     <div class="product-badge new">جديد</div>
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=300&h=300&fit=crop" alt="مرطب Aloe Vera">
+                        <img src="img/p2.jpeg" alt="غسول">
                     </div>
                     <div class="product-info">
-                        <span class="category">مرطب</span>
-                        <h3>مرطب Aloe Vera</h3>
-                        <p>ترطيب عميق soothing and calming</p>
+                        <span class="category">غسول</span>
+                        <h3>غسول</h3>
+                        <p>بينضف البشرة بعمق بيساعد على تفتيح وتوحيد اللون يقلل التصبغات
+ فيه نسبة تقشير خفيفة مناسبة للاستخدام اليومي</p>
                         <div class="rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="count">(89)</span>
+                            
+                            <span class="count">المكونات: جليكوليك أسيد + كوجيك أسيد + خلاصة العرقسوس.</span>
                         </div>
                         <div class="price">
-                            <span class="new-price">199 ر.س</span>
+                            <span class="new-price">150 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(2)">أضف للسلة</button>
                     </div>
                 </article>
 
                 <!-- Sample Product Card 3 -->
                 <article class="product-card glass-card" data-id="3">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop" alt="غسول Retinol">
+                        <img src="img/p3.jpeg" alt=" بادي لوشن ">
                     </div>
                     <div class="product-info">
-                        <span class="category">غسول</span>
-                        <h3>غسول Retinol</h3>
-                        <p>تنظيف عميق مع مكافحة التجاعيد</p>
+                        <span class="category">بادي لوشن </span>
+                        <h3>بادي لوشن FriMora</h3>
+                        <p>هيضمن نعومة وترطيب جسمك!+رائحة جذابة وثابتة 24ساعة🌿بقوة #اليوريا، زبدة الشيا، زبدة الكاكاو وزيت الأرجان</p>
                         <div class="rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="count">(67)</span>
+                            
+                            <span class="count">اطلبي دلوقتي وخلي بشرتك تحس بالفرق من أول استخدام</span>
                         </div>
                         <div class="price">
-                            <span class="new-price">245 ر.س</span>
+                            <span class="new-price">140 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(3)">أضف للسلة</button>
                     </div>
                 </article>
 
                 <!-- Sample Product Card 4 -->
-                <article class="product-card glass-card" data-id="4">
-                    <div class="product-badge sale">خصم 15%</div>
+                <article class="product-card glass-card backage" data-id="4">
+                    <div class="product-badge sale">اكثر مبيعاً </div>
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=300&h=300&fit=crop" alt=" masksheet">
+                        <img src="img/p4.jpeg" alt=" الكريم المرطب">
                     </div>
                     <div class="product-info">
-                        <span class="category">قناع</span>
-                        <h3>Collagen Mask Sheet</h3>
-                        <p> mask for youthful skin</p>
+                        <span class="category">الكريم المرطب</span>
+                        <h3>الكريم المرطب</h3>
+                        <p> متوفر بنسختين:
+نسخة مخصصة للبشرة الدهنية بتركيبة خفيفة وزيوت أقل علشان تتحكم في اللمعان من غير ما تسد المسام.
+نسخة مخصصة للبشرة الجافة بتركيبة أغنى علشان تدّي ترطيب عميق ونعومة تدوم طول اليوم.</p>
                         <div class="rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="count">(203)</span>
+                           
+                            <span class="count">مناسب لكل أنواع البشرة، قوامه خفيف وسريع الامتصاص، بيدي ترطيب ممتاز من غير ملمس دهني.</span>
                         </div>
                         <div class="price">
-                            <span class="old-price">180 ر.س</span>
-                            <span class="new-price">153 ر.س</span>
+                            
+                            <span class="new-price">110 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(4)">أضف للسلة</button>
                     </div>
                 </article>
 
                 <!-- Sample Product Card 5 -->
-                <article class="product-card glass-card" data-id="5">
+                <article class="product-card glass-card backage" data-id="5">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300&h=300&fit=crop" alt=" sunscreen">
+                        <img src="img/p5.jpeg" alt=" Toner">
                     </div>
                     <div class="product-info">
-                        <span class="category">حماية شمسية</span>
-                        <h3>SPF 50+ Sunscreen</h3>
-                        <p>حماية متقدمة من أشعة UV الضارة</p>
+                        <span class="category"> Toner </span>
+                        <h3>Frimora Toner</h3>
+                        <p>قلل ظهور  المسام، يقلل الدهون، بيعالج الحبوب.
+و الساليسيليك أسيد بيشيل الرؤوس السوداء وكمان بيمنع ظهورها. </p>
                         <div class="rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="count">(312)</span>
+                            
+                            <span class="count">ساليسيليك أسيد و ألوڤيرا.</span>
                         </div>
                         <div class="price">
-                            <span class="new-price">175 ر.س</span>
+                            <span class="new-price">130 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(5)">أضف للسلة</button>
                     </div>
                 </article>
 
@@ -173,22 +227,84 @@
                 <article class="product-card glass-card" data-id="6">
                     <div class="product-badge new">جديد</div>
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=300&h=300&fit=crop" alt=" micellar water">
+                        <img src="img/p6.jpeg" alt=" Body Butter">
                     </div>
                     <div class="product-info">
-                        <span class="category">منظف</span>
-                        <h3>Micellar Water</h3>
-                        <p>إزالة المكياج بلطف دون شطف</p>
+                        <span class="category"> Body Butter</span>
+                        <h3>Frimora Body Butter</h3>
+                        <p>فيها كمية زبدات و مواد كفيلة أنها ترمم الجلد في وقت قياسي ماشاء الله 🙌</p>
                         <div class="rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="count">(156)</span>
+                            
+                            <span class="count">ممتازة قبل البرفيوم أو المخمرية لتثبيت و تعزيز الرائحة ، لتقليل الإحتكاك في المناطق الحساسة ، و ، لتخفيف الآثار ، لجلد الوزة ، لحالات الإكزيما و الجفاف الشديد ، للأظافر ، لعلامات التمدد ،  لكعب القدمين 
+💥 أفضل استخدام لها ع بشرة مندية 💦 عشان امتصاصها يكون أسرع و أعمق .
+لازم تبقي عند كل أنثي جميله 😌♥️</span>
                         </div>
                         <div class="price">
-                            <span class="new-price">135 ر.س</span>
+                            <span class="new-price">140 ج</span>
                         </div>
-                        <button class="add-to-cart">أضف للسلة</button>
+                        <button class="add-to-cart" onclick="addToCart(6)">أضف للسلة</button>
                     </div>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>عن متجر Frimora</h2>
+                <p>نقدم لكِ أفضل منتجات العناية بالبشرة من أشهر العلامات التجارية</p>
+            </div>
+            
+            <!-- Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide glass-card">
+                        <img src="img/1.jpg" alt="صورة 1">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/2.jpg" alt="صورة 2">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/3.jpg" alt="صورة 3">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/4.jpg" alt="صورة 4">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/5.jpg" alt="صورة 5">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/6.jpg" alt="صورة 6">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/7.jpg" alt="صورة 7">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/8.jpg" alt="صورة 8">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/9.jpg" alt="صورة 9">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/10.jpg" alt="صورة 10">
+                    </div>
+                    <div class="carousel-slide glass-card">
+                        <img src="img/11.jpg" alt="صورة 11">
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button class="carousel-btn prev" id="carousel-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="carousel-btn next" id="carousel-next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                
+                <!-- Dots -->
+                <div class="carousel-dots" id="carousel-dots"></div>
             </div>
         </div>
     </section>
@@ -226,31 +342,31 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <h3>Glow</h3>
+                    <a href="#" class="logo-img"><img src="img/Logo.png" alt="Frimora Logo"></a>
                     <p>حلمكِ الحقيقي يبدأ من بشرتكِ</p>
                 </div>
-                <div class="footer-links">
+                <!-- <div class="footer-links">
                     <h4>روابط سريعة</h4>
                     <a href="#">سياسة الخصوصية</a>
                     <a href="#">الشروط والأحكام</a>
                     <a href="#">سياسة الاستبدال</a>
-                </div>
+                </div> -->
                 <div class="footer-contact">
                     <h4>تواصل معنا</h4>
-                    <p>📧 info@glow.com</p>
-                    <p>📱 +966 55 123 4567</p>
+                    <!-- <p>📧 info@glow.com</p> -->
+                    <p>01040552150 📱</p>
                 </div>
                 <div class="footer-social">
                     <h4>تابعونا</h4>
                     <div class="social-icons">
-                        <a href="#">📘</a>
-                        <a href="#">📸</a>
-                        <a href="#">🐦</a>
+                        <a href="https://www.facebook.com/profile.php?id=61569417020269&mibextid=wwXIfr&rdid=ogETg4fWcXb3kst8&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GN3SiKdZM%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="https://www.instagram.com/frim0ra" target="_blank" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="https://www.tiktok.com/@frim0ra?_r=1&_t=ZS-94ORPcAwArv" target="_blank" aria-label="TikTok"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 Glow. جميع الحقوق محفوظة</p>
+                <p>© 2026 Mohamed Ali. جميع الحقوق محفوظة</p>
             </div>
         </div>
     </footer>
